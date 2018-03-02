@@ -122,7 +122,7 @@ Float("12.29") # 12.290000
 Array("1, 2, 3") # [1, 2, 3]
 ```
 
-**Environment, NameVersionEnvironment, Name, Version, NameVersion, AuthorName, AuthorEmail and Copyright**<br>
+**Functions Environment(), NameVersionEnvironment(), Name(), Version(), NameVersion(), AuthorName(), AuthorEmail() and Copyright()**<br>
 Return string´s of the environment of the Oro Language.
 
 ```swift
