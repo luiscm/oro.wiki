@@ -20,7 +20,9 @@ Converts all the characters of the string to uppercase.
 **String.capitalize(String) -> String**<br>
 Capitalize the string to title case. All the first characters of words will be uppercase.<br>
 
-`String.capitalize("hello world") // "Hello World"`
+`
+String.capitalize("hello world") // "Hello World"
+`
 
 
 ### **[Math](#Math)**
