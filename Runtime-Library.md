@@ -1,4 +1,0 @@
-### **[Runtime Library](Runtime Library)**
-
-***
-
