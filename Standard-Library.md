@@ -2,7 +2,7 @@
 
 ***
 
-**String.count(String) -> Integer**
+**String.count(String) -> Integer**<br>
 Returns the number of UTF-8 codepoints in the string.
 
 
