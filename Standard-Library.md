@@ -51,7 +51,7 @@ String.reverse("Oro Language") // "egaugnaL orO"
 ```
 
 **String.slice(String, start Integer, length Integer) -> String**<br>
-Returns a substring from `start` with `length` length.
+Returns a substring from `start` with `length`.
 
 ```swift
 String.slice("hello", 2, 3) # llo
@@ -224,7 +224,7 @@ Enum.reverse([1, 2, 3]) // [3, 2, 1]
 Enum.reverse(1..10) // [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]
 ```
 
-**Enum.first(Array)**<br>
+**Enum.first(Array) -> Any**<br>
 Returns the first element of the array.
 
 ```swift
@@ -232,7 +232,7 @@ Enum.first(1..5) # 1
 Enum.first(["abc", "q", "wrere"]) # abc
 ```
 
-**Enum.last(Array)**<br>
+**Enum.last(Array) -> Any**<br>
 Returns the last element of the array.
 
 ```swift
@@ -240,7 +240,7 @@ Enum.last(1..10) # 10
 Enum.last(["a", "b", "c"]) # c
 ```
 
-**Enum.insert(Array, element) -> Array**<br>
+**Enum.insert(Array, element Any) -> Array**<br>
 Insert `element` at the end of the array.
 
 ```swift
@@ -249,7 +249,7 @@ Enum.insert(1..5, 6) // [1, 2, 3, 4, 5, 6]
 ```
 
 **Enum.delete(Array, index) -> Array**<br>
-Delete an element at `index` index.
+Delete an element at `index`.
 
 ```swift
 Enum.delete(1..5, 3) # [1, 2, 3, 5]
@@ -272,7 +272,7 @@ Keeps every element of the array for which the function `fun` returns true,<br>
 Enum.filter(1..10, (x) -> x % 2 == 1) // [1, 3, 5, 7, 9]
 ```
 
-**Enum.reduce(Array, start, fun Function(element, accumulator))**<br>
+**Enum.reduce(Array, start Any, fun Function(element, accumulator)) -> Any**<br>
 Maps function `fun` to every element of the array, accumulating the `start` value,<br>
 `element` is the array element in iteration and `accumulator` the accumulated value.
 
@@ -293,7 +293,7 @@ print("reduce ")
 println(calc2(10, 1, 2, 3, 4)) // 100
 ```
 
-**Enum.find(Array, fun Function(element))**<br>
+**Enum.find(Array, fun Function(element)) -> Any**<br>
 Returns the first element for which the function `fun` returns true.<br>
 This is a shortcut to running: Enum.first(Enum.filter(...)) `element` is the array element in iteration.
 
@@ -302,7 +302,7 @@ Enum.find("a".."z", (x) -> x == "b") // b
 Enum.find(1..10, (x) -> x % 2 == 0) // 2
 ```
 
-**Enum.contains?(Array, search) -> Boolean**<br>
+**Enum.contains?(Array, search Any) -> Boolean**<br>
 Checks if the enumerable contains an element `search`.
 
 ```swift
@@ -318,7 +318,7 @@ Enum.unique([0, 1, 1, 2, 3]) // [0, 1, 2, 3]
 Enum.unique([10, 1, 9, 2, 3, 4, 5, 6, 4, 2, 9, 10]) // [10, 1, 9, 2, 3, 4, 5, 6]
 ```
 
-**Enum.random(Array)**<br>
+**Enum.random(Array) -> Any**<br>
 Returns a random element from the array.<br>
 The function that calculates the random index is not cryptographically secure, if that matters.
 
@@ -331,11 +331,96 @@ Enum.random(100..1)
 
 # **Dictionary[](#dictionary)**
 
-Dictionary.size(Dictionary) -> Integer
+**Dictionary.size(Dictionary) -> Integer**<br>
 Returns the number of elements in a dictionary.
+
+```swift
+val user = ["name" => "Luis", "profession" => "Developer", "age" => 50]
+Dictionary.size(user) # 3
+```
+
+**Dictionary.contains?(Dictionary, key String) -> Boolean**<br>
+Checks if the dictionary contains a `key`.
+
+```swift
+Dictionary.contains?(user, "age") # true
+```
+
+**Dictionary.empty?(Dictionary) -> Boolean**<br>
+Checks if the dictionary is empty.
+
+```swift
+Dictionary.empty?(user)
+```
+
+**Dictionary.insert(Dictionary, key String, value Any) -> Dictionary**<br>
+Inserts a `key` with `value` into the dictionary.
+
+```swift
+Dictionary.insert(["name" => "Carlos", "age" => 50], "single", false) # age => 50, single => false, name => Carlos]
+Dictionary.insert(user, "address", "St One, 100") # [profession => Developer, age => 50, address => St One, 100, name => Luis]
+```
+
+**Dictionary.update(Dictionary, key String, value Any) -> Dictionary**<br>
+Update a `key` with `value` on the dictionary.
+
+```swift
+Dictionary.update(["name" => "Carlos", "age" => 50], "name", "Alberto") # [name => Alberto, age => 50]
+Dictionary.update(user, "address", "St Two, 60") # [profession => Developer, age => 50, address => St Two, 60, name => Luis]
+```
+
+**Dictionary.delete(Dictionary, key) -> Dictionary**<br>
+Deletes the `key` from the dictionary.
+
+```swift
+Dictionary.delete(["name" => "Carlos", "age" => 50], "age") # [name => Carlos]
+Dictionary.delete(user, "address") # [age => 50, name => Luis, profession => Developer]
+```
 
 ***
 
 # **Type[](#type)**
+
+**Type.of(Any) -> String**<br>
+Returns the type as String of the value.
+
+```swift
+Type.of(2001) // Integer
+```
+
+**Type.isNumber?(Any) -> Boolean**<br>
+Checks if the type is an Integer or Float.
+
+```swift
+Type.isNumber?(12) // true
+```
+
+**Type.toString(Any) -> String**<br>
+Tries to convert the value to String.
+
+```swift
+Type.toString(57) // 57
+```
+
+**Type.toInteger(Any) -> Integer**<br>
+Tries to convert the value to integer.
+
+```swift
+Type.toInteger(74) // 74 
+```
+
+**Type.toFloat(Any) -> Float**<br>
+Tries to convert the value to Float.
+
+```swift
+Type.toFloat(90.67) // 90.670000
+```
+
+Type.toArray(Any) -> Array
+Tries to convert the value to a single element array.
+
+```swift
+Type.toArray(80.12) // [80.120000]
+```
 
 ***
